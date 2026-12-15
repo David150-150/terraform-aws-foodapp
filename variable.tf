@@ -38,3 +38,6 @@ variable "instance_tags" {
     Project     = "FoodApp"
   }
 }
+
+
+

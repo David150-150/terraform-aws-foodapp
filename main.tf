@@ -25,7 +25,7 @@ resource "aws_security_group" "foodapp_sg" {
   name        = "FoodApp-SG"
   description = "Security group for FoodApp EC2"
 
-  dynamic "ingress" {                       //This tells Terraform that you want to generate ingress rules dynamically rather than writing each ingress block manually.//
+  dynamic "ingress" {                   //This tells Terraform that you want to generate ingress rules dynamically rather than writing each ingress block manually.//
     for_each = toset(var.allowed_ports) #Remember your list in variable.tf : toset() converts that list into a set, which Terraform can iterate over using for_each.
 
     content {
